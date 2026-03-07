@@ -3,12 +3,11 @@ package main
 import (
 	"fmt"
 	"os"
-	"strings"
 )
 
 func main() {
 	if len(os.Args) != 3 {
-		fmt.Println("usage: go run . input.txt output.txt")
+		fmt.Println("Usage: go run . input.txt result.txt")
 		return
 	}
 
@@ -18,22 +17,19 @@ func main() {
 	data, err := os.ReadFile(inputFile)
 	if err != nil {
 		fmt.Println("Error reading file:", err)
+		return
 	}
 
 	text := string(data)
 
-	words := strings.Fields(text)
+	tokens := splitText(text)
+	tokens = modifyTokens(tokens)
+	tokens = fixA(tokens)
 
-	for i := 0; i < len(words); i++ {
-		fmt.Println(i, words[i])
+	result := joinTokens(tokens)
+
+	err = os.WriteFile(outputFile, []byte(result), 0644)
+	if err != nil {
+		fmt.Println("Error writing file:", err)
 	}
-
-	fmt.Println("input file:", inputFile)
-	fmt.Println("output file:", outputFile)
-
-	fmt.Println("File content:")
-	fmt.Println(text)
-
-	fmt.Println(words)
-
 }
