@@ -12,32 +12,41 @@ func modifyTokens(tokens []string) []string {
 		t := tokens[i]
 
 		if t == "(" && i+2 < len(tokens) {
+
 			cmd := tokens[i+1]
 
+			// (cmd)
 			if tokens[i+2] == ")" {
-				result = applyModifier(result, cmd, 1)
+
+				switch cmd {
+				case "bin":
+					result = convertNumber(result, 2)
+				case "hex":
+					result = convertNumber(result, 16)
+				default:
+					result = applyModifier(result, cmd, 1)
+				}
+
 				i += 2
 				continue
 			}
 
-			if i+4 < len(tokens) && tokens[i+2] == "," && tokens[i+4] == ")" {
-				n, _ := strconv.Atoi(tokens[i+3])
-				result = applyModifier(result, cmd, n)
+			// (cmd, n)
+			if i+4 < len(tokens) &&
+				tokens[i+2] == "," &&
+				tokens[i+4] == ")" {
+
+				n, err := strconv.Atoi(tokens[i+3])
+				if err == nil {
+					result = applyModifier(result, cmd, n)
+				}
+
 				i += 4
 				continue
 			}
 		}
 
-		if t == "(hex)" {
-			result = convertNumber(result, 16)
-			continue
-		}
-
-		if t == "(bin)" {
-			result = convertNumber(result, 2)
-			continue
-		}
-
+		// ✅ ALWAYS KEEP TOKEN if not consumed
 		result = append(result, t)
 	}
 
@@ -48,7 +57,6 @@ func applyModifier(tokens []string, cmd string, n int) []string {
 	count := 0
 
 	for i := len(tokens) - 1; i >= 0 && count < n; i-- {
-
 		if !isWord(tokens[i]) {
 			continue
 		}
@@ -74,7 +82,6 @@ func convertNumber(tokens []string, base int) []string {
 	}
 
 	last := tokens[len(tokens)-1]
-
 	val, err := strconv.ParseInt(last, base, 64)
 
 	if err == nil {
@@ -86,16 +93,13 @@ func convertNumber(tokens []string, base int) []string {
 
 func fixA(tokens []string) []string {
 	for i := 0; i < len(tokens)-1; i++ {
-
 		if strings.ToLower(tokens[i]) == "a" && isWord(tokens[i+1]) {
-
 			first := strings.ToLower(tokens[i+1][:1])
 
-			if strings.Contains("aeiouh", first) {
+			if strings.Contains("aeiou", first) {
 				tokens[i] = "an"
 			}
 		}
 	}
-
 	return tokens
 }

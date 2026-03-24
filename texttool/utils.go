@@ -15,14 +15,11 @@ func isSpace(c byte) bool {
 }
 
 func isWord(s string) bool {
-
 	for i := 0; i < len(s); i++ {
-
 		if isLetter(s[i]) {
 			return true
 		}
 	}
-
 	return false
 }
 
@@ -35,10 +32,8 @@ func isQuote(s string) bool {
 }
 
 func capitalize(s string) string {
-
 	if len(s) == 0 {
 		return s
 	}
-
 	return strings.ToUpper(s[:1]) + strings.ToLower(s[1:])
 }

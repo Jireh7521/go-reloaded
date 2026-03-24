@@ -30,7 +30,6 @@ func splitText(text string) []string {
 }
 
 func joinTokens(tokens []string) string {
-
 	result := ""
 
 	for i, t := range tokens {
@@ -41,11 +40,9 @@ func joinTokens(tokens []string) string {
 		}
 
 		if isQuote(t) {
-
 			if i > 0 && !isPunctuation(tokens[i-1]) && !isQuote(tokens[i-1]) {
 				result += " "
 			}
-
 			result += t
 			continue
 		}
