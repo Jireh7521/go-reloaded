@@ -15,7 +15,6 @@ func modifyTokens(tokens []string) []string {
 
 			cmd := tokens[i+1]
 
-			// (cmd)
 			if tokens[i+2] == ")" {
 
 				switch cmd {
@@ -31,7 +30,6 @@ func modifyTokens(tokens []string) []string {
 				continue
 			}
 
-			// (cmd, n)
 			if i+4 < len(tokens) &&
 				tokens[i+2] == "," &&
 				tokens[i+4] == ")" {
@@ -46,7 +44,6 @@ func modifyTokens(tokens []string) []string {
 			}
 		}
 
-		// ✅ ALWAYS KEEP TOKEN if not consumed
 		result = append(result, t)
 	}
 
